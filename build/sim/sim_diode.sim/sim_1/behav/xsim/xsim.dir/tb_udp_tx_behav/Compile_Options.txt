@@ -1,0 +1,1 @@
+--incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" --snapshot "tb_udp_tx_behav" "xil_defaultlib.tb_udp_tx" -log "elaborate.log" 

@@ -1,0 +1,576 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 15:45:50 2026
+# Process ID         : 10692
+# Current directory  : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype
+# Command line       : vivado.exe -mode batch -source scripts\build.tcl -log reports\vivado.log -journal reports\vivado.jou
+# Log file           : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/vivado.log
+# Journal file       : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype\reports\vivado.jou
+# Running On         : BartOS
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics 
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33585 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35732 MB
+# Available Virtual  : 17702 MB
+#-----------------------------------------------------------
+source {scripts\build.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# create_project tcp_led $root/build/vivado -part xc7z020clg400-2 -force
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado'
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:10 . Memory (MB): peak = 609.090 ; gain = 266.680
+# set_property target_language VHDL [current_project]
+# add_files [glob $root/rtl/*.vhd]
+# set_property file_type {VHDL 2008} [get_files *.vhd]
+# create_bd_design system
+Wrote  : <C:\Users\barts\Documents\ChatGPT\Project Data-diode\data_diode_prototype\build\vivado\tcp_led.srcs\sources_1\bd\system\system.bd> 
+# set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 ps7]
+# set_property -dict [list \
+#  CONFIG.PCW_USE_M_AXI_GP0 {1} \
+#  CONFIG.PCW_EN_CLK0_PORT {1} \
+#  CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {125} \
+#  CONFIG.PCW_CRYSTAL_PERIPHERAL_FREQMHZ {33.333333} \
+#  CONFIG.PCW_PRESET_BANK0_VOLTAGE {LVCMOS 3.3V} \
+#  CONFIG.PCW_PRESET_BANK1_VOLTAGE {LVCMOS 1.8V} \
+#  CONFIG.PCW_ENET0_PERIPHERAL_ENABLE {1} \
+#  CONFIG.PCW_ENET0_ENET0_IO {MIO 16 .. 27} \
+#  CONFIG.PCW_ENET0_GRP_MDIO_ENABLE {1} \
+#  CONFIG.PCW_ENET0_GRP_MDIO_IO {MIO 52 .. 53} \
+#  CONFIG.PCW_ENET0_PERIPHERAL_FREQMHZ {1000 Mbps} \
+#  CONFIG.PCW_GPIO_MIO_GPIO_ENABLE {1} \
+#  CONFIG.PCW_UART0_PERIPHERAL_ENABLE {1} \
+#  CONFIG.PCW_UART0_UART0_IO {MIO 14 .. 15} \
+#  CONFIG.PCW_UIPARAM_DDR_PARTNO {MT41K256M16 RE-125} \
+#  CONFIG.PCW_UIPARAM_DDR_BUS_WIDTH {16 Bit} \
+#  CONFIG.PCW_UIPARAM_DDR_FREQ_MHZ {400} \
+#  CONFIG.PCW_TTC0_PERIPHERAL_ENABLE {1} \
+#  CONFIG.PCW_TTC0_TTC0_IO {EMIO}] $ps
+# apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {make_external "FIXED_IO, DDR" apply_board_preset "0" Master "Disable" Slave "Disable"} $ps
+WARNING: [Boardtcl 53-1] No current board_part set.
+WARNING: [IP_Flow 19-5655] Packaging a component with a VHDL-2008 top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+WARNING: [IP_Flow 19-529] Port Map 'CLK': Port named 'led_registers' does not exist.
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'eth_tx_clk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 's_axi'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_RESET' with value 's_axi_aresetn'.
+WARNING: [IP_Flow 19-11770] Clock interface 's_axi_aclk' has no FREQ_HZ parameter.
+CRITICAL WARNING: [IP_Flow 19-4751] Bus Interface 'eth_tx_clk': FREQ_HZ bus parameter is missing for output clock interface.
+# set regs [create_bd_cell -type module -reference led_registers regs]
+# apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config {Master "/ps7/M_AXI_GP0" Clk_master "/ps7/FCLK_CLK0 (125 MHz)" Clk_slave "/ps7/FCLK_CLK0 (125 MHz)" Clk_xbar "/ps7/FCLK_CLK0 (125 MHz)"} [get_bd_intf_pins regs/s_axi]
+Slave segment '/regs/s_axi/reg0' is being assigned into address space '/ps7/Data' at <0x4000_0000 [ 4K ]>.
+# foreach name {led_n eth_tx_clk eth_tx_ctl eth_txd eth_reset_n eth_mdc eth_mdio} {
+#  make_bd_pins_external [get_bd_pins regs/$name]
+#  set_property name $name [get_bd_ports ${name}_0]
+# }
+# assign_bd_address
+INFO: [BD 41-3093] Triggering Legacy Auto Assign Algorithm
+# set seg [get_bd_addr_segs ps7/Data/SEG_regs*]
+# set_property offset 0x40000000 $seg
+# set_property range 64K $seg
+# validate_bd_design
+# save_bd_design
+Wrote  : <C:\Users\barts\Documents\ChatGPT\Project Data-diode\data_diode_prototype\build\vivado\tcp_led.srcs\sources_1\bd\system\system.bd> 
+# make_wrapper -files [get_files system.bd] -top
+INFO: [BD 41-1662] The design 'system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/sim/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd
+# add_files [list $root/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd]
+# set_property top system_wrapper [current_fileset]
+# set xdc $root/constraints.xdc
+# add_files -fileset constrs_1 [list $xdc]
+# launch_runs impl_1 -to_step write_bitstream -jobs 4
+INFO: [BD 41-1662] The design 'system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/sim/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block regs .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_axi_periph_imp_auto_pc_0/system_ps7_axi_periph_imp_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7_axi_periph/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_ps7_125M .
+Exporting to file C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hw_handoff/system.hwh
+Generated Hardware Definition File C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.hwdef
+INFO: [BD 41-3262] Generated VHDL Instantiation Template file c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/system.vho
+INFO: [BD 41-3262] Generated Verilog Instantiation Template file c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/system.veo
+INFO: [BD 41-3262] Generated System Verilog Instantiation Template file c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/system_sv.sveo
+[Thu Nov 19 15:46:43 2026] Launched system_rst_ps7_125M_0_synth_1, system_ps7_0_synth_1, system_regs_0_synth_1, system_ps7_axi_periph_imp_auto_pc_0_synth_1, synth_1...
+Run output will be captured here:
+system_rst_ps7_125M_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_rst_ps7_125M_0_synth_1/runme.log
+system_ps7_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_ps7_0_synth_1/runme.log
+system_regs_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_regs_0_synth_1/runme.log
+system_ps7_axi_periph_imp_auto_pc_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_ps7_axi_periph_imp_auto_pc_0_synth_1/runme.log
+synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/runme.log
+[Thu Nov 19 15:46:43 2026] Launched impl_1...
+Run output will be captured here: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/runme.log
+launch_runs: Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 765.805 ; gain = 33.711
+# wait_on_run impl_1
+[Thu Nov 19 15:46:43 2026] Waiting for impl_1 to finish...
+
+*** Running vivado
+    with args -log system_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source system_wrapper.tcl -notrace
+
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 15:49:25 2026
+# Process ID         : 39556
+# Current directory  : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1
+# Command line       : vivado.exe -log system_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source system_wrapper.tcl -notrace
+# Log file           : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/system_wrapper.vdi
+# Journal file       : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1\vivado.jou
+# Running On         : BartOS
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics 
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33585 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35732 MB
+# Available Virtual  : 14664 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Nov 19 15:49:25 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source system_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:09 . Memory (MB): peak = 612.336 ; gain = 269.531
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.1/Vivado/data/ip'.
+Command: link_design -top system_wrapper -part xc7z020clg400-2
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_0/system_ps7_0.dcp' for cell 'system_i/ps7'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_regs_0/system_regs_0.dcp' for cell 'system_i/regs'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_rst_ps7_125M_0/system_rst_ps7_125M_0.dcp' for cell 'system_i/rst_ps7_125M'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_axi_periph_imp_auto_pc_0/system_ps7_axi_periph_imp_auto_pc_0.dcp' for cell 'system_i/ps7_axi_periph/s00_couplers/auto_pc'
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.076 . Memory (MB): peak = 880.703 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2058 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-43] Netlist 'system_wrapper' is not ideal for floorplanning, since the cellview 'system_regs_0_message_source' defined in file 'system_regs_0.edf' contains large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-141] Inserted 1 OBUFs to IO ports without IO buffers.
+Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_0/system_ps7_0.xdc] for cell 'system_i/ps7/inst'
+Finished Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_0/system_ps7_0.xdc] for cell 'system_i/ps7/inst'
+Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_rst_ps7_125M_0/system_rst_ps7_125M_0_board.xdc] for cell 'system_i/rst_ps7_125M/U0'
+Finished Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_rst_ps7_125M_0/system_rst_ps7_125M_0_board.xdc] for cell 'system_i/rst_ps7_125M/U0'
+Parsing XDC File [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc]
+CRITICAL WARNING: [Vivado 12-670] Cannot specify -add without specifying -master_clock. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:23]
+INFO: [Timing 38-35] Done setting XDC timing constraints. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:24]
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:24]
+set_output_delay: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1614.926 ; gain = 579.770
+CRITICAL WARNING: [Vivado 12-4739] set_output_delay:No valid object(s) found for '-clock phy_tx_sample'. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:24]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:25]
+CRITICAL WARNING: [Vivado 12-4739] set_output_delay:No valid object(s) found for '-clock phy_tx_sample'. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:25]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:26]
+CRITICAL WARNING: [Vivado 12-4739] set_output_delay:No valid object(s) found for '-clock phy_tx_sample'. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:26]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:27]
+CRITICAL WARNING: [Vivado 12-4739] set_output_delay:No valid object(s) found for '-clock phy_tx_sample'. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:27]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+CRITICAL WARNING: [Constraints 18-540] set_max_delay -datapath_only requires -from to be non-empty. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:29]
+Finished Parsing XDC File [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc]
+INFO: [Project 1-1714] 2 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 1620.098 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 207 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 207 instances
+
+18 Infos, 5 Warnings, 6 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 1620.098 ; gain = 988.156
+Command: opt_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors, 1 Warnings
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.682 . Memory (MB): peak = 1620.098 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.515 . Memory (MB): peak = 1620.098 ; gain = 0.000
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.028 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 1 Initialization | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.052 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.342 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2.3 Timing Data Collection
+Phase 2.3 Timing Data Collection | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.357 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 2 Timer Update And Timing Data Collection | Checksum: 1979b1fae
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.360 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 15 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 1e864f7ef
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.623 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Retarget | Checksum: 1e864f7ef
+INFO: [Opt 31-389] Phase Retarget created 3 cells and removed 29 cells
+INFO: [Opt 31-1021] In phase Retarget, 1 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 172af95c6
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.713 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Constant propagation | Checksum: 172af95c6
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 4 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2078.473 ; gain = 0.000
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 5 Sweep | Checksum: 1e8fc0043
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.934 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Sweep | Checksum: 1e8fc0043
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 231 cells
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 1e8fc0043
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+BUFG optimization | Checksum: 1e8fc0043
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 1e8fc0043
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Shift Register Optimization | Checksum: 1e8fc0043
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 19ade04b3
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Post Processing Netlist | Checksum: 19ade04b3
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1b8dc374b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.028 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 1b8dc374b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 9 Finalization | Checksum: 1b8dc374b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               3  |              29  |                                              1  |
+|  Constant propagation         |               0  |               4  |                                              0  |
+|  Sweep                        |               0  |             231  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1b8dc374b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: 1b8dc374b
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.025 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 1b8dc374b
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 2078.473 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+40 Infos, 5 Warnings, 6 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:07 ; elapsed = 00:00:06 . Memory (MB): peak = 2078.473 ; gain = 458.375
+INFO: [Vivado 12-24828] Executing command : report_drc -file system_wrapper_drc_opted.rpt -pb system_wrapper_drc_opted.pb -rpx system_wrapper_drc_opted.rpx
+Command: report_drc -file system_wrapper_drc_opted.rpt -pb system_wrapper_drc_opted.pb -rpx system_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/system_wrapper_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.037 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.075 . Memory (MB): peak = 2078.473 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/system_wrapper_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors, 1 Warnings
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 1233c550d
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.015 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: e79e903f
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1f4239a5f
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1f4239a5f
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: 1f4239a5f
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 17aeeb8e0
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:06 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 266c63db8
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 266c63db8
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 2210a1505
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:14 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 1bd4c73cc
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:15 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 7 LUTNM shape to break, 151 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 7, two critical 0, total 7, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 74 nets or LUTs. Breaked 7 LUTs, combined 67 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            7  |             67  |                    74  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            7  |             67  |                    74  |           0  |           9  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: dff3f504
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:17 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 2.5 Global Place Phase2 | Checksum: 12f47131e
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:18 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 2 Global Placement | Checksum: 12f47131e
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:18 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 16a381d9f
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:19 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1c85ae138
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:22 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 1c4d6925a
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:22 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 10be4be1b
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:22 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 1a3b27035
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:24 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 163446ed9
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:33 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 15f1375df
+
+Time (s): cpu = 00:00:48 ; elapsed = 00:00:34 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 11845c924
+
+Time (s): cpu = 00:00:48 ; elapsed = 00:00:34 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 3.9 Fast Optimization
+Phase 3.9 Fast Optimization | Checksum: e6d71636
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:37 . Memory (MB): peak = 2078.473 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: e6d71636
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:37 . Memory (MB): peak = 2078.473 ; gain = 0.000
+
+Phase 4 Post Placement Optimization and Clean-Up
+[Thu Nov 19 15:50:47 2026] impl_1 finished
+ERROR: [Vivado 12-13638] Failed runs(s) : 'impl_1'
+wait_on_runs: Time (s): cpu = 00:00:01 ; elapsed = 00:04:04 . Memory (MB): peak = 765.805 ; gain = 0.000
+ERROR: [Common 17-39] 'wait_on_runs' failed due to earlier errors.
+
+    while executing
+"wait_on_run impl_1"
+    (file "scripts\build.tcl" line 47)
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 19 15:50:47 2026...

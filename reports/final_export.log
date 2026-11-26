@@ -1,0 +1,157 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 16:05:44 2026
+# Process ID         : 15016
+# Current directory  : C:/Users/barts/Documents/ChatGPT/Project Data-diode
+# Command line       : vivado.exe -mode batch -source data_diode_prototype\scripts\reexport.tcl -log data_diode_prototype\reports\final_export.log -nojournal
+# Log file           : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/final_export.log
+# Journal file       : 
+# Running On         : BartOS
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics 
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33585 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35732 MB
+# Available Virtual  : 17526 MB
+#-----------------------------------------------------------
+source {data_diode_prototype\scripts\reexport.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# open_project $root/build/vivado/tcp_led.xpr
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado'
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-5713] Board part '' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.1/Vivado/data/ip'.
+open_project: Time (s): cpu = 00:00:08 ; elapsed = 00:00:06 . Memory (MB): peak = 631.410 ; gain = 288.562
+# source $root/scripts/export_checked.tcl
+## open_run impl_1
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.054 . Memory (MB): peak = 892.027 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2052 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+WARNING: [Netlist 29-43] Netlist 'system_wrapper' is not ideal for floorplanning, since the cellview 'system_regs_0_message_source' defined in file 'system_regs_0.edf' contains large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 997.285 ; gain = 1.762
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1611.168 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.011 . Memory (MB): peak = 1611.168 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1611.168 ; gain = 0.000
+Read placeStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.350 . Memory (MB): peak = 1639.473 ; gain = 28.305
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1639.473 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.147 . Memory (MB): peak = 1639.473 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.547 . Memory (MB): peak = 1639.473 ; gain = 28.305
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.588 . Memory (MB): peak = 1639.473 ; gain = 34.410
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1639.473 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 207 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 207 instances
+
+open_run: Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1639.473 ; gain = 1008.062
+## report_timing_summary -file $root/reports/timing.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+## report_drc -file $root/reports/drc.rpt
+Command: report_drc -file {C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/drc.rpt}
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/drc.rpt.
+report_drc completed successfully
+## report_utilization -file $root/reports/utilization.rpt
+## if {[llength [get_clocks phy_tx_sample]]!=1} {error "TX timing constraint missing"}
+## report_clock_interaction -file $root/reports/clocks.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+## report_methodology -file $root/reports/methodology.rpt
+Command: report_methodology -file {C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/methodology.rpt}
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/methodology.rpt.
+report_methodology completed successfully
+## source $root/scripts/audit_netlist.tcl
+### set f [open $root/reports/isolation.rpt w]
+### foreach p [get_ports] {
+###  set n [get_property NAME $p]
+###  if {[regexp {^(DDR_|FIXED_IO_)} $n]} {continue}
+###  set d [get_property DIRECTION $p]
+###  puts $f "$n $d"
+###  if {$d ne "OUT" && $n ne "eth_mdio"} {error "Unexpected PL input: $n"}
+### }
+### set mdio_net [get_nets -segments -of_objects [get_ports eth_mdio]]
+### set loads [get_pins -quiet -leaf -of_objects $mdio_net -filter {DIRECTION == IN}]
+### if {[llength $loads]>0} {error "MDIO input loads found: $loads"}
+### set drivers [get_cells -of_objects [get_pins -quiet -leaf -of_objects $mdio_net -filter {DIRECTION == OUT}]]
+### if {[llength $drivers]!=1 || [get_property REF_NAME $drivers] ne "OBUFT"} {error "MDIO must use one output-only tri-state buffer: $drivers"}
+### puts $f "MDIO driver: $drivers ([get_property REF_NAME $drivers]), no input buffer."
+### set rx_pins {K17 K18 J14 K14 M18 M17}
+### foreach p [get_ports] {
+###  if {[lsearch -exact $rx_pins [get_property PACKAGE_PIN $p]]>=0} {error "RX pad is connected: $p"}
+### }
+### puts $f "PASS: no PL RX ports/pads; MDIO no input loads. DDR/FIXED_IO excluded (PS domain)."
+### puts $f "Scope: digital connectivity only; no claim about PHY analog/covert paths or reconfiguration."
+### close $f
+### puts "ISOLATION_PASS"
+ISOLATION_PASS
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+## set setup [get_timing_paths -delay_type max -max_paths 1]
+## set hold [get_timing_paths -delay_type min -max_paths 1]
+## if {[llength $setup]==0 || [llength $hold]==0} {error "No timing paths"}
+## if {[get_property SLACK $setup]<0 || [get_property SLACK $hold]<0} {error "Timing failed"}
+## if {[llength [get_drc_violations -filter {SEVERITY == Error}]]>0} {error "DRC errors"}
+WARNING: [Vivado_Tcl 4-49] No violations matched '*'.
+## file mkdir $root/release
+## set_property BITSTREAM.CONFIG.UNUSEDPIN Pullnone [current_design]
+## write_bitstream -force $root/build/vivado/tcp_led.runs/impl_1/system_wrapper.bit
+Command: write_bitstream -force {C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/system_wrapper.bit}
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Initializing bitstream generation complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.781 . Memory (MB): peak = 1969.805 ; gain = 82.199
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/system_wrapper.bit...
+Generate Bitstream complete. Time (s): cpu = 00:00:13 ; elapsed = 00:00:09 . Memory (MB): peak = 2243.625 ; gain = 356.020
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+8 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:17 ; elapsed = 00:00:31 . Memory (MB): peak = 2243.625 ; gain = 462.793
+## write_hw_platform -fixed -include_bit -force -file $root/release/tcp_led.xsa
+INFO: [Project 1-1918] Creating Hardware Platform: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/release/tcp_led.xsa ...
+INFO: [Project 1-1943] The Hardware Platform can be used for Hardware
+INFO: [Project 1-1941] Successfully created Hardware Platform: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/release/tcp_led.xsa
+INFO: [Hsi 55-2053] elapsed time for repository (C:/AMDDesignTools/2026.1/Vivado/data/embeddedsw) loading 0 seconds
+## file copy -force $root/build/vivado/tcp_led.runs/impl_1/system_wrapper.bit $root/release/tcp_led.bit
+## file copy -force $root/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_0/ps7_init.tcl $root/release/ps7_init.tcl
+## puts "BUILD_PASS"
+BUILD_PASS
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 19 16:06:47 2026...

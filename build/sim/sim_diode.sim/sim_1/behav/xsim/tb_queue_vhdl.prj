@@ -1,0 +1,11 @@
+# compile vhdl design source files
+vhdl2008 xil_defaultlib  \
+"../../../../../../rtl/phy_tx_init.vhd" \
+"../../../../../../rtl/message_source.vhd" \
+"../../../../../../rtl/udp_tx.vhd" \
+"../../../../../../rtl/rgmii_tx.vhd" \
+"../../../../../../rtl/led_registers.vhd" \
+"../../../../../../sim/tb_queue.vhd" \
+
+# Do not sort compile order
+nosort

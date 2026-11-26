@@ -1,0 +1,22 @@
+{
+  "results": [
+    "LED aan",
+    "STATUS teruggelezen",
+    "LED uit",
+    "ongeldig",
+    "nulbyte",
+    "te lang",
+    "opgesplitst commando",
+    "drie commando�s in een TCP-write",
+    "CRLF",
+    "200 commando�s achter elkaar",
+    "verbreken met onvolledig commando en opnieuw verbinden",
+    "100 repeated LED 1 commands counted individually",
+    "3000-command burst: accepted=3000, explicit rejection=0, exact completion count",
+    "second TCP client rejected, first remains usable",
+    "local transmit counter advances without any receiver acknowledgement"
+  ],
+  "status": "OK STATUS LED 0 SEQ 3308 VERSION 00020000",
+  "tx": "OK TX QUEUE 0 SENT 3338 REJECTED 0",
+  "scope": "Local PS/TCP/FPGA only; laptop 2 receipt not tested"
+}

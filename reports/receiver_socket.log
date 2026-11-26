@@ -1,0 +1,14 @@
+Luistert op UDP 127.0.0.1:55002, bron 127.0.0.2. Geen retourberichten.
+VEROUDERD / GEEN DATA
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 1, "sequence": 0, "ticks": 100, "event_sequence": 1, "value": 1, "accepted": true}
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 1, "sequence": 1, "ticks": 100, "event_sequence": 2, "value": 0, "accepted": true}
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 1, "sequence": 1, "ticks": 100, "event_sequence": 2, "value": 0, "accepted": false}
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 2, "sequence": 0, "ticks": 100, "event_sequence": 1, "value": 1, "accepted": true}
+ACTUEEL
+Waarde: 1    Volgnummer: 0
+Laatste ontvangst: 15:52:37    Uptime board: 0.0 s
+Ontvangen: 4    Events: 3    Status: 0
+Gaten: 0    Duplicaten: 1    Oud: 0
+Ongeldig/verkeerde bron: 1    Herstarts: 1
+
+SOCKET_TEST_PASS

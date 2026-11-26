@@ -1,0 +1,13 @@
+eth_mdc OUT
+eth_mdio OUT
+eth_reset_n OUT
+eth_tx_clk OUT
+eth_tx_ctl OUT
+eth_txd[0] OUT
+eth_txd[1] OUT
+eth_txd[2] OUT
+eth_txd[3] OUT
+led_n OUT
+MDIO driver: system_i/regs/U0/mdio_output (OBUFT), no input buffer.
+PASS: no PL RX ports/pads; MDIO no input loads. DDR/FIXED_IO excluded (PS domain).
+Scope: digital connectivity only; no claim about PHY analog/covert paths or reconfiguration.

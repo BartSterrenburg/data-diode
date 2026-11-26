@@ -1,0 +1,154 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 15:43:28 2026
+# Process ID         : 17584
+# Current directory  : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype
+# Command line       : vivado.exe -mode batch -source scripts\build.tcl -log reports\vivado.log -journal reports\vivado.jou
+# Log file           : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/vivado.log
+# Journal file       : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype\reports\vivado.jou
+# Running On         : BartOS
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics 
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33585 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35732 MB
+# Available Virtual  : 17771 MB
+#-----------------------------------------------------------
+source {scripts\build.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# create_project tcp_led $root/build/vivado -part xc7z020clg400-2 -force
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado'
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:08 . Memory (MB): peak = 613.148 ; gain = 269.918
+# set_property target_language VHDL [current_project]
+# add_files [glob $root/rtl/*.vhd]
+# set_property file_type {VHDL 2008} [get_files *.vhd]
+# create_bd_design system
+Wrote  : <C:\Users\barts\Documents\ChatGPT\Project Data-diode\data_diode_prototype\build\vivado\tcp_led.srcs\sources_1\bd\system\system.bd> 
+# set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 ps7]
+# set_property -dict [list \
+#  CONFIG.PCW_USE_M_AXI_GP0 {1} \
+#  CONFIG.PCW_EN_CLK0_PORT {1} \
+#  CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {125} \
+#  CONFIG.PCW_CRYSTAL_PERIPHERAL_FREQMHZ {33.333333} \
+#  CONFIG.PCW_PRESET_BANK0_VOLTAGE {LVCMOS 3.3V} \
+#  CONFIG.PCW_PRESET_BANK1_VOLTAGE {LVCMOS 1.8V} \
+#  CONFIG.PCW_ENET0_PERIPHERAL_ENABLE {1} \
+#  CONFIG.PCW_ENET0_ENET0_IO {MIO 16 .. 27} \
+#  CONFIG.PCW_ENET0_GRP_MDIO_ENABLE {1} \
+#  CONFIG.PCW_ENET0_GRP_MDIO_IO {MIO 52 .. 53} \
+#  CONFIG.PCW_ENET0_PERIPHERAL_FREQMHZ {1000 Mbps} \
+#  CONFIG.PCW_GPIO_MIO_GPIO_ENABLE {1} \
+#  CONFIG.PCW_UART0_PERIPHERAL_ENABLE {1} \
+#  CONFIG.PCW_UART0_UART0_IO {MIO 14 .. 15} \
+#  CONFIG.PCW_UIPARAM_DDR_PARTNO {MT41K256M16 RE-125} \
+#  CONFIG.PCW_UIPARAM_DDR_BUS_WIDTH {16 Bit} \
+#  CONFIG.PCW_UIPARAM_DDR_FREQ_MHZ {400} \
+#  CONFIG.PCW_TTC0_PERIPHERAL_ENABLE {1} \
+#  CONFIG.PCW_TTC0_TTC0_IO {EMIO}] $ps
+# apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {make_external "FIXED_IO, DDR" apply_board_preset "0" Master "Disable" Slave "Disable"} $ps
+WARNING: [Boardtcl 53-1] No current board_part set.
+WARNING: [IP_Flow 19-5655] Packaging a component with a VHDL-2008 top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+CRITICAL WARNING: [HDL 9-1206] Syntax error near 'sequence' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:14]
+CRITICAL WARNING: [HDL 9-1206] Syntax error near 'sequence' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:57]
+CRITICAL WARNING: [HDL 9-1206] Syntax error near 'sequence' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:64]
+CRITICAL WARNING: [HDL 9-1206] Syntax error near 'body' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/udp_tx.vhd:19]
+CRITICAL WARNING: [HDL 9-1206] Syntax error near 'body' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/udp_tx.vhd:103]
+CRITICAL WARNING: [HDL 9-1206] Syntax error near 'body' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/udp_tx.vhd:104]
+WARNING: [IP_Flow 19-529] Port Map 'CLK': Port named 'led_registers' does not exist.
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'eth_tx_clk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 's_axi'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_RESET' with value 's_axi_aresetn'.
+WARNING: [IP_Flow 19-11770] Clock interface 's_axi_aclk' has no FREQ_HZ parameter.
+CRITICAL WARNING: [IP_Flow 19-4751] Bus Interface 'eth_tx_clk': FREQ_HZ bus parameter is missing for output clock interface.
+# set regs [create_bd_cell -type module -reference led_registers regs]
+# apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config {Master "/ps7/M_AXI_GP0" Clk_master "/ps7/FCLK_CLK0 (125 MHz)" Clk_slave "/ps7/FCLK_CLK0 (125 MHz)" Clk_xbar "/ps7/FCLK_CLK0 (125 MHz)"} [get_bd_intf_pins regs/s_axi]
+Slave segment '/regs/s_axi/reg0' is being assigned into address space '/ps7/Data' at <0x4000_0000 [ 4K ]>.
+# foreach name {led_n eth_tx_clk eth_tx_ctl eth_txd eth_reset_n eth_mdc eth_mdio} {
+#  make_bd_pins_external [get_bd_pins regs/$name]
+#  set_property name $name [get_bd_ports ${name}_0]
+# }
+# assign_bd_address
+INFO: [BD 41-3093] Triggering Legacy Auto Assign Algorithm
+# set seg [get_bd_addr_segs ps7/Data/SEG_regs*]
+# set_property offset 0x40000000 $seg
+# set_property range 64K $seg
+# validate_bd_design
+# save_bd_design
+Wrote  : <C:\Users\barts\Documents\ChatGPT\Project Data-diode\data_diode_prototype\build\vivado\tcp_led.srcs\sources_1\bd\system\system.bd> 
+# make_wrapper -files [get_files system.bd] -top
+INFO: [BD 41-1662] The design 'system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/sim/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd
+# add_files [list $root/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd]
+# set_property top system_wrapper [current_fileset]
+# set xdc $root/constraints.xdc
+# add_files -fileset constrs_1 [list $xdc]
+# launch_runs impl_1 -to_step write_bitstream -jobs 4
+INFO: [BD 41-1662] The design 'system.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/sim/system.vhd
+VHDL Output written to : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block regs .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_axi_periph_imp_auto_pc_0/system_ps7_axi_periph_imp_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7_axi_periph/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_ps7_125M .
+Exporting to file C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hw_handoff/system.hwh
+Generated Hardware Definition File C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.hwdef
+INFO: [BD 41-3262] Generated VHDL Instantiation Template file c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/system.vho
+INFO: [BD 41-3262] Generated Verilog Instantiation Template file c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/system.veo
+INFO: [BD 41-3262] Generated System Verilog Instantiation Template file c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/system_sv.sveo
+[Thu Nov 19 15:44:14 2026] Launched system_ps7_0_synth_1, system_ps7_axi_periph_imp_auto_pc_0_synth_1, system_regs_0_synth_1, system_rst_ps7_125M_0_synth_1, synth_1...
+Run output will be captured here:
+system_ps7_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_ps7_0_synth_1/runme.log
+system_ps7_axi_periph_imp_auto_pc_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_ps7_axi_periph_imp_auto_pc_0_synth_1/runme.log
+system_regs_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_regs_0_synth_1/runme.log
+system_rst_ps7_125M_0_synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/system_rst_ps7_125M_0_synth_1/runme.log
+synth_1: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/runme.log
+[Thu Nov 19 15:44:14 2026] Launched impl_1...
+Run output will be captured here: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/runme.log
+launch_runs: Time (s): cpu = 00:00:17 ; elapsed = 00:00:23 . Memory (MB): peak = 769.605 ; gain = 30.637
+# wait_on_run impl_1
+[Thu Nov 19 15:44:14 2026] Waiting for impl_1 to finish...
+[Thu Nov 19 15:44:50 2026] impl_1 finished
+ERROR: [Vivado 12-13638] Failed runs(s) : 'system_regs_0_synth_1'
+ 'system_regs_0_synth_1' run failed with below errors.
+ERROR: [Synth 8-2716] syntax error near 'sequence' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:14]
+
+ERROR: [Synth 8-9967] record name prefix type 'entry_t' is not a record type [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:57]
+
+ERROR: [Synth 8-2716] syntax error near 'sequence' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:57]
+
+ERROR: [Synth 8-9967] record name prefix type 'entry_t' is not a record type [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:64]
+
+ERROR: [Synth 8-2716] syntax error near 'sequence' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:64]
+
+ERROR: [Synth 8-9735] missing full type definition for 'entry_t' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd:14]
+
+ERROR: [Synth 8-12189] Failed to read vhdl 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd'
+
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+
+wait_on_runs: Time (s): cpu = 00:00:00 ; elapsed = 00:00:36 . Memory (MB): peak = 782.668 ; gain = 13.062
+ERROR: [Common 17-39] 'wait_on_runs' failed due to earlier errors.
+
+    while executing
+"wait_on_run impl_1"
+    (file "scripts\build.tcl" line 47)
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 19 15:44:50 2026...

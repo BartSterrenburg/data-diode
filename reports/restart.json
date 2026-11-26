@@ -1,0 +1,9 @@
+{
+  "result": "RESTART_PASS",
+  "before_test": "OK STATUS LED 0 SEQ 0 VERSION 00020000",
+  "session_first": 1795100825284009,
+  "session_second": 1795100898194927,
+  "final_status": "OK STATUS LED 0 SEQ 2 VERSION 00020000",
+  "tx": "OK TX QUEUE 0 SENT 28 REJECTED 0",
+  "scope": "JTAG system reset, not physical power-cycle"
+}

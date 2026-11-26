@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_udp_tx_behav/xsimk.exe -simmode gui -wdb tb_udp_tx_behav.wdb -simrunnum 0 -socket 51989
+Design successfully loaded
+Design Loading Memory Usage: 18020 KB (Peak: 18020 KB)
+Design Loading CPU Usage: 93 ms
+Simulation completed
+Simulation Memory Usage: 19472 KB (Peak: 19472 KB)
+Simulation CPU Usage: 218 ms

@@ -1,0 +1,75 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 15:56:49 2026
+# Process ID         : 4716
+# Current directory  : C:/Users/barts/Documents/ChatGPT/Project Data-diode
+# Command line       : vivado.exe -mode batch -source data_diode_prototype\scripts\inspect_io_timing.tcl -log data_diode_prototype\reports\io_timing.log -nojournal
+# Log file           : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/io_timing.log
+# Journal file       : 
+# Running On         : BartOS
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics 
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33585 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35732 MB
+# Available Virtual  : 16546 MB
+#-----------------------------------------------------------
+source {data_diode_prototype\scripts\inspect_io_timing.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# open_checkpoint $root/build/vivado/tcp_led.runs/impl_1/system_wrapper_routed.dcp
+Command: open_checkpoint {C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/impl_1/system_wrapper_routed.dcp}
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.055 . Memory (MB): peak = 356.691 ; gain = 5.273
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.071 . Memory (MB): peak = 872.664 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2052 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+WARNING: [Netlist 29-43] Netlist 'system_wrapper' is not ideal for floorplanning, since the cellview 'system_regs_0_message_source' defined in file 'system_regs_0.edf' contains large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2026.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 978.047 ; gain = 1.957
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1593.523 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1593.523 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1593.523 ; gain = 0.000
+Read placeStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.576 . Memory (MB): peak = 1620.500 ; gain = 26.977
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1620.500 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.161 . Memory (MB): peak = 1620.500 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.783 . Memory (MB): peak = 1620.500 ; gain = 26.977
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.840 . Memory (MB): peak = 1620.500 ; gain = 31.922
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1620.500 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 207 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 207 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2026.1 (64-bit) build 6511674
+open_checkpoint: Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 1620.500 ; gain = 1278.410
+# foreach drive {8 12 16 24} {
+#  set_property DRIVE $drive [get_ports {eth_tx_clk eth_txd[*] eth_tx_ctl}]
+#  set setup [get_property SLACK [get_timing_paths -to [get_ports {eth_txd[*] eth_tx_ctl}] -delay_type max -max_paths 1]]
+#  set hold [get_property SLACK [get_timing_paths -to [get_ports {eth_txd[*] eth_tx_ctl}] -delay_type min -max_paths 1]]
+#  puts "DRIVE_SWEEP $drive SETUP $setup HOLD $hold"
+# }
+DRIVE_SWEEP 8 SETUP -0.106 HOLD -0.140
+DRIVE_SWEEP 12 SETUP -0.097 HOLD -0.131
+DRIVE_SWEEP 16 SETUP -0.097 HOLD -0.131
+ERROR: [Common 17-69] Command failed: Illegal DRIVE value '24' for standard 'LVCMOS33'.  4, 8, 12, 16
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 19 15:57:20 2026...

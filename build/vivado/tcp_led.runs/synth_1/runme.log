@@ -1,0 +1,284 @@
+
+*** Running vivado
+    with args -log system_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source system_wrapper.tcl
+
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 15:53:06 2026
+# Process ID         : 14100
+# Current directory  : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1
+# Command line       : vivado.exe -log system_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source system_wrapper.tcl
+# Log file           : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/system_wrapper.vds
+# Journal file       : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1\vivado.jou
+# Running On         : BartOS
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics 
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33585 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35732 MB
+# Available Virtual  : 16525 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Thu Nov 19 15:53:06 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source system_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 611.812 ; gain = 269.500
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.1/Vivado/data/ip'.
+Command: synth_design -top system_wrapper -part xc7z020clg400-2
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 37340
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1431.445 ; gain = 575.566
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'system_wrapper' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd:48]
+INFO: [Synth 8-3491] module 'system' declared at 'c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:352' bound to instance 'system_i' of component 'system' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd:82]
+INFO: [Synth 8-638] synthesizing module 'system' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:389]
+INFO: [Synth 8-3491] module 'system_ps7_0' declared at 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_ps7_0_stub.vhdl:6' bound to instance 'ps7' of component 'system_ps7_0' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:603]
+INFO: [Synth 8-638] synthesizing module 'system_ps7_0' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_ps7_0_stub.vhdl:83]
+INFO: [Synth 8-638] synthesizing module 'system_ps7_axi_periph_0' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:281]
+INFO: [Synth 8-638] synthesizing module 's00_couplers_imp_1C0N0JZ' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:81]
+INFO: [Synth 8-3491] module 'system_ps7_axi_periph_imp_auto_pc_0' declared at 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_ps7_axi_periph_imp_auto_pc_0_stub.vhdl:6' bound to instance 'auto_pc' of component 'system_ps7_axi_periph_imp_auto_pc_0' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:146]
+INFO: [Synth 8-638] synthesizing module 'system_ps7_axi_periph_imp_auto_pc_0' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_ps7_axi_periph_imp_auto_pc_0_stub.vhdl:77]
+INFO: [Synth 8-256] done synthesizing module 's00_couplers_imp_1C0N0JZ' (0#1) [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:81]
+INFO: [Synth 8-256] done synthesizing module 'system_ps7_axi_periph_0' (0#1) [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:281]
+INFO: [Synth 8-3491] module 'system_regs_0' declared at 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_regs_0_stub.vhdl:6' bound to instance 'regs' of component 'system_regs_0' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:737]
+INFO: [Synth 8-638] synthesizing module 'system_regs_0' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_regs_0_stub.vhdl:48]
+INFO: [Synth 8-3491] module 'system_rst_ps7_125M_0' declared at 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_rst_ps7_125M_0_stub.vhdl:6' bound to instance 'rst_ps7_125M' of component 'system_rst_ps7_125M_0' [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:768]
+INFO: [Synth 8-638] synthesizing module 'system_rst_ps7_125M_0' [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/.Xil/Vivado-14100-BartOS/realtime/system_rst_ps7_125M_0_stub.vhdl:28]
+INFO: [Synth 8-256] done synthesizing module 'system' (0#1) [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/synth/system.vhd:389]
+INFO: [Synth 8-256] done synthesizing module 'system_wrapper' (0#1) [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/hdl/system_wrapper.vhd:48]
+WARNING: [Synth 8-7129] Port M_ACLK in module s00_couplers_imp_1C0N0JZ is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M_ARESETN in module s00_couplers_imp_1C0N0JZ is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module system_ps7_axi_periph_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module system_ps7_axi_periph_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1557.129 ; gain = 701.250
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1557.129 ; gain = 701.250
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1557.129 ; gain = 701.250
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1557.129 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_0/system_ps7_0/system_ps7_0_in_context.xdc] for cell 'system_i/ps7'
+Finished Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_0/system_ps7_0/system_ps7_0_in_context.xdc] for cell 'system_i/ps7'
+Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_regs_0/system_regs_0/system_regs_0_in_context.xdc] for cell 'system_i/regs'
+Finished Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_regs_0/system_regs_0/system_regs_0_in_context.xdc] for cell 'system_i/regs'
+Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_axi_periph_imp_auto_pc_0/system_ps7_axi_periph_imp_auto_pc_0/system_ps7_axi_periph_imp_auto_pc_0_in_context.xdc] for cell 'system_i/ps7_axi_periph/s00_couplers/auto_pc'
+Finished Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_ps7_axi_periph_imp_auto_pc_0/system_ps7_axi_periph_imp_auto_pc_0/system_ps7_axi_periph_imp_auto_pc_0_in_context.xdc] for cell 'system_i/ps7_axi_periph/s00_couplers/auto_pc'
+Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_rst_ps7_125M_0/system_rst_ps7_125M_0/system_rst_ps7_125M_0_in_context.xdc] for cell 'system_i/rst_ps7_125M'
+Finished Parsing XDC File [c:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.gen/sources_1/bd/system/ip/system_rst_ps7_125M_0/system_rst_ps7_125M_0/system_rst_ps7_125M_0_in_context.xdc] for cell 'system_i/rst_ps7_125M'
+Parsing XDC File [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc]
+WARNING: [Vivado 12-508] No pins matched 'get_pins -hier -filter {NAME =~ */output_phy/forward_clock/C}'. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:20]
+CRITICAL WARNING: [Designutils 20-1307] Command 'if' is not supported in the xdc constraint file. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:21]
+WARNING: [Vivado 12-508] No pins matched 'get_pins -hier -filter {NAME =~ */output_phy/forward_clock/C}'. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:22]
+WARNING: [Vivado 12-508] No pins matched 'get_pins -hier -filter {NAME =~ */output_phy/forward_clock/C}'. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:25]
+CRITICAL WARNING: [Common 17-1548] Command failed: can't read "core_clock": no such variable
+ [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:25]
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:26]
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:27]
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:28]
+WARNING: [Vivado 12-646] clock 'phy_tx_sample' not found. [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc:29]
+Finished Parsing XDC File [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc]
+WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/system_wrapper_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/system_wrapper_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/system_wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1557.129 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1557.129 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1557.129 ; gain = 701.250
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1557.129 ; gain = 701.250
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1557.129 ; gain = 701.250
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1557.129 ; gain = 701.250
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port ACLK in module system_ps7_axi_periph_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module system_ps7_axi_periph_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M00_ACLK in module system_ps7_axi_periph_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M00_ARESETN in module system_ps7_axi_periph_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1597.047 ; gain = 741.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1762.090 ; gain = 906.211
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1762.535 ; gain = 906.656
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1772.445 ; gain = 916.566
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+------------------------------------+----------+
+|      |BlackBox name                       |Instances |
++------+------------------------------------+----------+
+|1     |system_ps7_axi_periph_imp_auto_pc_0 |         1|
+|2     |system_ps7_0                        |         1|
+|3     |system_regs_0                       |         1|
+|4     |system_rst_ps7_125M_0               |         1|
++------+------------------------------------+----------+
+
+Report Cell Usage: 
++------+-----------------------------------------+------+
+|      |Cell                                     |Count |
++------+-----------------------------------------+------+
+|1     |system_ps7_0_bbox                        |     1|
+|2     |system_ps7_axi_periph_imp_auto_pc_0_bbox |     1|
+|3     |system_regs_0_bbox                       |     1|
+|4     |system_rst_ps7_125M_0_bbox               |     1|
+|5     |OBUF                                     |     9|
++------+-----------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 4 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:14 ; elapsed = 00:00:20 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+Synthesis Optimization Complete : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2047.594 ; gain = 1191.715
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2056.727 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2060.352 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 13059f85
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+34 Infos, 16 Warnings, 2 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:25 ; elapsed = 00:00:29 . Memory (MB): peak = 2060.352 ; gain = 1432.445
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2060.352 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/vivado/tcp_led.runs/synth_1/system_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file system_wrapper_utilization_synth.rpt -pb system_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 19 15:53:45 2026...

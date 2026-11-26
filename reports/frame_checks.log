@@ -1,0 +1,2 @@
+FRAME_CHECK_PASS: 5 general UDP frames, 5 source messages, 28 complete RGMII frames; checksums, padding, events, heartbeat and ordering
+MDIO_CHECK_PASS: eight write-only PHY configuration frames

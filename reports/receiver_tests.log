@@ -1,0 +1,9 @@
+test_gap_duplicate_old_and_stale (test_protocol.ProtocolTests.test_gap_duplicate_old_and_stale) ... ok
+test_heartbeat_ahead_of_queue (test_protocol.ProtocolTests.test_heartbeat_ahead_of_queue) ... ok
+test_invalid (test_protocol.ProtocolTests.test_invalid) ... ok
+test_restart_delayed_previous_session_and_wrap (test_protocol.ProtocolTests.test_restart_delayed_previous_session_and_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

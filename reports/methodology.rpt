@@ -1,0 +1,53 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Thu Nov 19 16:06:11 2026
+| Host         : BartOS running 64-bit major release  (build 9200)
+| Command      : report_methodology -file {C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/methodology.rpt}
+| Design       : system_wrapper
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: impl_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 3
++-----------+----------+------------------------------------------------------------------+--------+
+| Rule      | Severity | Description                                                      | Checks |
++-----------+----------+------------------------------------------------------------------+--------+
+| TIMING-56 | Warning  | Missing logically or physically excluded clock groups constraint | 1      |
+| XDCB-5    | Warning  | Runtime inefficient way to find pin objects                      | 2      |
++-----------+----------+------------------------------------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+TIMING-56#1 Warning
+Missing logically or physically excluded clock groups constraint  
+Multiple clocks are user generated or auto-derived on the source pin eth_tx_clk but are not logically or physically exclusive with respect to one another. To have the static timing analysis match the behavior in hardware, there cannot be multiple clocks generated on the same pin and when such situation occurs, the clocks should be defined as physically or logically exclusive. The list of clocks generated on the source pin is: phy_tx_sample, tx_forward
+Related violations: <none>
+
+XDCB-5#1 Warning
+Runtime inefficient way to find pin objects  
+The option '-source : [get_pins -hier -filter {NAME =~ */output_phy/forward_clock/C}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '3' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc (Line: 21)
+Related violations: <none>
+
+XDCB-5#2 Warning
+Runtime inefficient way to find pin objects  
+The option '-source : [get_pins -hier -filter {NAME =~ */output_phy/forward_clock/C}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '4' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/constraints.xdc (Line: 25)
+Related violations: <none>
+
+

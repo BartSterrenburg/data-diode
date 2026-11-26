@@ -1,0 +1,326 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 19 15:51:55 2026
+# Process ID         : 23384
+# Current directory  : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype
+# Command line       : vivado.exe -mode batch -source scripts\simulate.tcl -log reports\simulation.log -journal reports\simulation.jou
+# Log file           : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/reports/simulation.log
+# Journal file       : C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype\reports\simulation.jou
+# Running On         : BartOS
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 PRO 7840HS w/ Radeon 780M Graphics 
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33585 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35732 MB
+# Available Virtual  : 12588 MB
+#-----------------------------------------------------------
+source {scripts\simulate.tcl}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# create_project sim_diode $root/build/sim -part xc7z020clg400-2 -force
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim'
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:09 . Memory (MB): peak = 612.379 ; gain = 269.742
+# add_files [glob $root/rtl/*.vhd]
+# add_files -fileset sim_1 [glob $root/sim/*.vhd]
+# set_property file_type {VHDL 2008} [get_files *.vhd]
+# foreach top {tb_udp_tx tb_message_source tb_led_registers tb_queue} {
+#  set_property top $top [get_filesets sim_1]
+#  launch_simulation
+#  run all
+#  close_sim
+#  set f [open $root/build/sim/sim_diode.sim/sim_1/behav/xsim/simulate.log r]
+#  set result [read $f];close $f
+#  set marker [dict get {tb_udp_tx UDP_SIM_PASS tb_message_source SOURCE_SIM_PASS tb_led_registers AXI_SIM_PASS tb_queue QUEUE_SIM_PASS} $top]
+#  if {[string first $marker $result]<0 || [string first "Failure:" $result]>=0} {error "Simulation failed: $top"}
+# }
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Thu Nov 19 15:52:08 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_udp_tx'
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2026.1/Vivado/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_udp_tx' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xvhdl --incr --relax -prj tb_udp_tx_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/udp_tx.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'udp_tx'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_udp_tx.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_udp_tx'
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_udp_tx_behav xil_defaultlib.tb_udp_tx -log elaborate.log"
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_udp_tx_behav xil_defaultlib.tb_udp_tx -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling architecture rtl of entity xil_defaultlib.udp_tx [udp_tx_default]
+Compiling architecture test of entity xil_defaultlib.tb_udp_tx
+Built simulation snapshot tb_udp_tx_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_udp_tx_behav -key {Behavioral:sim_1:Functional:tb_udp_tx} -tclbatch {tb_udp_tx.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_udp_tx.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 1000ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_udp_tx_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 634.750 ; gain = 22.371
+Note: UDP_SIM_PASS
+Time: 45893 ns  Iteration: 0  Process: /tb_udp_tx/line__26  File: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_udp_tx.vhd
+$stop called at time : 45893 ns : File "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_udp_tx.vhd" Line 48
+INFO: [Simtcl 6-16] Simulation closed
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Thu Nov 19 15:52:15 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_message_source'
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2026.1/Vivado/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_message_source' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xvhdl --incr --relax -prj tb_message_source_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/message_source.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'message_source'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_message_source.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_message_source'
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_message_source_behav xil_defaultlib.tb_message_source -log elaborate.log"
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_message_source_behav xil_defaultlib.tb_message_source -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling architecture rtl of entity xil_defaultlib.message_source [\message_source(depth=2,heartbea...]
+Compiling architecture test of entity xil_defaultlib.tb_message_source
+Built simulation snapshot tb_message_source_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '1' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_message_source_behav -key {Behavioral:sim_1:Functional:tb_message_source} -tclbatch {tb_message_source.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_message_source.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 1000ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_message_source_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+Note: SOURCE_SIM_PASS
+Time: 4173 ns  Iteration: 0  Process: /tb_message_source/line__27  File: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_message_source.vhd
+$stop called at time : 4173 ns : File "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_message_source.vhd" Line 44
+INFO: [Simtcl 6-16] Simulation closed
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Thu Nov 19 15:52:20 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_led_registers'
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2026.1/Vivado/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_led_registers' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xvhdl --incr --relax -prj tb_led_registers_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/phy_tx_init.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'phy_tx_init'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/rgmii_tx.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'rgmii_tx'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/rtl/led_registers.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'led_registers'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_led_registers.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_led_registers'
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_led_registers_behav xil_defaultlib.tb_led_registers -log elaborate.log"
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_led_registers_behav xil_defaultlib.tb_led_registers -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling package unisim.vcomponents
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling architecture obuft_v of entity unisim.OBUFT [\OBUFT(1,9)(1,7)(1,4)\]
+Compiling architecture rtl of entity xil_defaultlib.phy_tx_init [\phy_tx_init(reset_cycles=2,wait...]
+Compiling architecture rtl of entity xil_defaultlib.message_source [\message_source(heartbeat_cycles...]
+Compiling architecture rtl of entity xil_defaultlib.udp_tx [udp_tx_default]
+Compiling architecture oddr_v of entity unisim.ODDR [\ODDR(ddr_clk_edge="SAME_EDGE")(...]
+Compiling architecture rtl of entity xil_defaultlib.rgmii_tx [rgmii_tx_default]
+Compiling architecture rtl of entity xil_defaultlib.led_registers [\led_registers(heartbeat_cycles=...]
+Compiling architecture test of entity xil_defaultlib.tb_led_registers
+Built simulation snapshot tb_led_registers_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_led_registers_behav -key {Behavioral:sim_1:Functional:tb_led_registers} -tclbatch {tb_led_registers.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_led_registers.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 1000ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_led_registers_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+Note: AXI_SIM_PASS: reset, LED, sequence, AW/W skew, backpressure, invalid accesses
+Time: 652925 ns  Iteration: 0  Process: /tb_led_registers/line__19  File: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_led_registers.vhd
+$stop called at time : 652925 ns : File "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_led_registers.vhd" Line 65
+INFO: [Simtcl 6-16] Simulation closed
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Thu Nov 19 15:52:25 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_queue'
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2026.1/Vivado/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_queue' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xvhdl --incr --relax -prj tb_queue_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_queue.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_queue'
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_queue_behav xil_defaultlib.tb_queue -log elaborate.log"
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_queue_behav xil_defaultlib.tb_queue -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling package unisim.vcomponents
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling architecture obuft_v of entity unisim.OBUFT [\OBUFT(1,9)(1,7)(1,4)\]
+Compiling architecture rtl of entity xil_defaultlib.phy_tx_init [\phy_tx_init(reset_cycles=2,wait...]
+Compiling architecture rtl of entity xil_defaultlib.message_source [\message_source(depth=2)\]
+Compiling architecture rtl of entity xil_defaultlib.udp_tx [udp_tx_default]
+Compiling architecture oddr_v of entity unisim.ODDR [\ODDR(ddr_clk_edge="SAME_EDGE")(...]
+Compiling architecture rtl of entity xil_defaultlib.rgmii_tx [rgmii_tx_default]
+Compiling architecture rtl of entity xil_defaultlib.led_registers [\led_registers(fifo_depth=2,phy_...]
+Compiling architecture test of entity xil_defaultlib.tb_queue
+Built simulation snapshot tb_queue_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/build/sim/sim_diode.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_queue_behav -key {Behavioral:sim_1:Functional:tb_queue} -tclbatch {tb_queue.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_queue.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 1000ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_queue_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:00:05 . Memory (MB): peak = 634.750 ; gain = 0.000
+Note: QUEUE_SIM_PASS: accepted=6 rejected=94
+Time: 703437 ns  Iteration: 0  Process: /tb_queue/line__19  File: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_queue.vhd
+$stop called at time : 703437 ns : File "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_queue.vhd" Line 48
+INFO: [Simtcl 6-16] Simulation closed
+# puts "SIMULATIONS_FINISHED"
+SIMULATIONS_FINISHED
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 19 15:52:31 2026...

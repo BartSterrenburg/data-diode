@@ -1,0 +1,4 @@
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 1, "sequence": 0, "ticks": 100, "event_sequence": 1, "value": 1, "accepted": true}
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 1, "sequence": 1, "ticks": 100, "event_sequence": 2, "value": 0, "accepted": true}
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 1, "sequence": 1, "ticks": 100, "event_sequence": 2, "value": 0, "accepted": false}
+{"time": "2026-11-19T15:52:37.183", "kind": 1, "session": 2, "sequence": 0, "ticks": 100, "event_sequence": 1, "value": 1, "accepted": true}

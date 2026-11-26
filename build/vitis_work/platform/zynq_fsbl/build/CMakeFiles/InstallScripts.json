@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"U:/build/vitis_work/platform/zynq_fsbl/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

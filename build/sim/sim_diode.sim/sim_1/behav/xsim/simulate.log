@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+Note: QUEUE_SIM_PASS: accepted=6 rejected=94
+Time: 703437 ns  Iteration: 0  Process: /tb_queue/line__19  File: C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_queue.vhd
+$stop called at time : 703437 ns : File "C:/Users/barts/Documents/ChatGPT/Project Data-diode/data_diode_prototype/sim/tb_queue.vhd" Line 48
