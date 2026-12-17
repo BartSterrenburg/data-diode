@@ -33,7 +33,7 @@ try:
  # Echo server's own entry points are no longer used.
  (src/'echo.c').write_text('/* Replaced by tcp_server.c. */\n')
  # Template CMake collects sources through UserConfig.cmake; configure additional sources.
- app.set_app_config(key='USER_COMPILE_SOURCES',values=[str(src/x) for x in ['fpga.c','command.c','tcp_server.c','vendor_xemacpsif_physpeed.c']])
+ app.set_app_config(key='USER_COMPILE_SOURCES',values=[str(src/x) for x in ['fpga.c','command.c','tcp_server.c','text_server.c','stream_server.c','file_server.c','file_hash.c','uart_report.c','vendor_xemacpsif_physpeed.c']])
  status=app.build()
  print("APPLICATION_BUILD_STATUS",status)
  if str(status).upper() not in ("SUCCESS", "TRUE", "0"):
@@ -41,7 +41,8 @@ try:
  elf=src.parent/"build"/"tcp_led.elf"
  if not elf.exists(): raise RuntimeError("Application build failed; no ELF")
  shutil.copy2(elf,root/"release"/"tcp_led.elf")
- nm=Path(os.environ["XILINX_VITIS"])/"gnu/aarch32/nt/gcc-arm-none-eabi/bin/arm-none-eabi-nm.exe"
+ host,exe=("nt",".exe") if os.name=="nt" else ("lin","")
+ nm=Path(os.environ["XILINX_VITIS"])/f"gnu/aarch32/{host}/gcc-arm-none-eabi/bin/arm-none-eabi-nm{exe}"
  symbols=subprocess.check_output([str(nm),str(elf)],text=True)
  entries=[]
  for line in symbols.splitlines():
@@ -54,6 +55,6 @@ finally:
  # Windows SDK stops its cmd wrapper but leaves Java and its workspace lock alive.
  # Stop only this script-owned server process tree.
  proc=client._serverObj.cp
- if proc is not None:
+ if proc is not None and os.name=="nt":
   subprocess.run(["taskkill","/PID",str(proc.pid),"/T","/F"],capture_output=True)
  vitis.dispose()
