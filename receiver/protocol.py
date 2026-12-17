@@ -6,6 +6,8 @@ import time
 HEADER = struct.Struct('!4sBBHQIQI')
 CLOCK_HZ = 125_000_000
 MASK = 0xFFFFFFFF
+TEXT = 6
+MAX_TEXT = 1024
 
 @dataclass(frozen=True)
 class Message:
@@ -15,13 +17,18 @@ class Message:
     ticks: int
     event_sequence: int
     value: int
+    text: bytes = b''
 
 def decode(data: bytes) -> Message:
     if len(data) < HEADER.size:
         raise ValueError('te kort')
     magic, version, kind, length, session, seq, ticks, event = HEADER.unpack_from(data)
-    if magic != b'DIOD' or version != 1 or kind not in (1, 2):
+    if magic != b'DIOD' or version != 1 or kind not in (1, 2, TEXT):
         raise ValueError('onbekend protocol of berichttype')
+    if kind == TEXT:
+        if not 1 <= length <= MAX_TEXT or len(data) != HEADER.size + length or session == 0:
+            raise ValueError('ongeldige lengte of sessie')
+        return Message(kind, session, seq, ticks, event, 0, data[HEADER.size:])
     if length != 1 or len(data) != HEADER.size + length or data[-1] not in (0, 1) or session == 0:
         raise ValueError('ongeldige lengte, sessie of waarde')
     return Message(kind, session, seq, ticks, event, data[-1])
@@ -30,6 +37,9 @@ class Tracker:
     def __init__(self):
         self.received = self.invalid = self.duplicates = self.old = self.missing = self.restarts = 0
         self.events = self.heartbeats = 0
+        # Text datagrams count in their own sequence, apart from events and status.
+        self.texts = self.text_missing = self.text_old = 0
+        self.text_sequence = self.last_text = None
         self.session = self.sequence = self.event_sequence = self.value = None
         self.ticks = 0
         self.last_time = self.last_wall = None
@@ -50,9 +60,20 @@ class Tracker:
                 self.retired = self.retired[-16:]
                 self.restarts += 1
             self.session = msg.session
-            self.sequence = self.event_sequence = None
+            self.sequence = self.event_sequence = self.text_sequence = None
             self.seen.clear()
             self.seen_order.clear()
+        if msg.kind == TEXT:
+            if self.text_sequence is not None:
+                distance = (msg.sequence - self.text_sequence) & MASK
+                if distance == 0 or distance >= 0x80000000:
+                    self.text_old += 1
+                    return msg, False
+                self.text_missing += distance - 1
+            self.text_sequence, self.last_text = msg.sequence, msg.text
+            self.texts += 1
+            self.last_time, self.last_wall = now, time.time()
+            return msg, True
         if msg.sequence in self.seen:
             self.duplicates += 1
             return msg, False

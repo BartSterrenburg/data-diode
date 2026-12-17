@@ -42,8 +42,9 @@ def main():
             except ValueError:
                 tracker.invalid += 1
                 continue
+            fields = dict(msg.__dict__, text=msg.text.decode('utf-8', 'replace'))
             record = dict(time=datetime.datetime.now().isoformat(timespec='milliseconds'),
-                          **msg.__dict__, accepted=fresh)
+                          **fields, accepted=fresh)
             if log:
                 log.write(json.dumps(record) + '\n')
             if args.console:
@@ -57,7 +58,9 @@ def main():
                 f'Laatste ontvangst: {last}    Uptime board: {tracker.ticks / CLOCK_HZ:.1f} s\n'
                 f'Ontvangen: {tracker.received}    Events: {tracker.events}    Status: {tracker.heartbeats}\n'
                 f'Gaten: {tracker.missing}    Duplicaten: {tracker.duplicates}    Oud: {tracker.old}\n'
-                f'Ongeldig/verkeerde bron: {tracker.invalid}    Herstarts: {tracker.restarts}')
+                f'Ongeldig/verkeerde bron: {tracker.invalid}    Herstarts: {tracker.restarts}\n'
+                f'Tekst: {tracker.texts}    Gaten: {tracker.text_missing}    Oud/dubbel: {tracker.text_old}\n'
+                f'Laatste tekst: {tracker.last_text.decode("utf-8", "replace").rstrip() if tracker.last_text else "-"}')
 
     try:
         if args.console:

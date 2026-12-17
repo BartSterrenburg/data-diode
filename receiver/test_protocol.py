@@ -37,4 +37,21 @@ class ProtocolTests(unittest.TestCase):
         t.accept(packet(2,9,1),12)
         self.assertEqual(t.value,1)
 
+    def test_text(self):
+        def text(seq, body, session=1):
+            return HEADER.pack(b'DIOD',1,6,len(body),session,seq,0,0)+body
+        for b in [text(0,b''),text(0,b'x'*1025),text(0,b'ab')[:-1],text(0,b'a',session=0)]:
+            with self.assertRaises(ValueError): decode(b)
+        self.assertEqual(decode(text(0,b'x'*1024)).text,b'x'*1024)
+        t=Tracker()
+        t.accept(packet(0,1,1),10)
+        t.accept(text(0,b'een\n'),11)
+        t.accept(text(0,b'een\n'),12)
+        t.accept(text(3,b'vier\n'),13)
+        t.accept(packet(1,2,0),14)
+        self.assertEqual((t.texts,t.text_missing,t.text_old,t.last_text),(2,2,1,b'vier\n'))
+        self.assertEqual((t.missing,t.duplicates,t.value),(0,0,0))
+        t.accept(text(0,b'nieuw\n',session=2),15)
+        self.assertEqual((t.restarts,t.texts,t.text_missing),(1,3,2))
+
 if __name__=='__main__': unittest.main()

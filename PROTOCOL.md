@@ -4,7 +4,7 @@
 
 | Verbinding | Waarde |
 |---|---|
-| Laptop 1 / PS ETH | 192.168.2.1 / 192.168.2.2, /24, TCP 5001 |
+| Laptop 1 / PS ETH | 192.168.2.1 / 192.168.2.2, /24, TCP 5001 (commando's), 5003 (bestand), 5004 (tekst), 5005 (stroom) |
 | PL bron | MAC 02:5A:37:03:00:02, IP 192.168.3.2 |
 | Laptop 2 | 192.168.3.1/24, geen gateway/DNS op deze adapter |
 | PL bestemming | MAC FF:FF:FF:FF:FF:FF, IP 192.168.3.255, UDP 5002 |
@@ -20,7 +20,7 @@ IPv4-header 20 bytes, TTL 64, DF=1, identificatie=0. UDP-checksum wordt altijd
 berekend (berekende nul wordt FFFF). Ethernet bevat preamble/SFD, padding indien
 nodig, FCS en minstens 12 byteperioden interframe gap. De algemene UDP-zender
 accepteert 1–1472 bytes; grotere input wordt tot `last` weggegooid met foutpuls.
-De huidige producent levert exact 33 bytes per datagram.
+De ledproducent levert exact 33 bytes per datagram, de tekstproducent 33 tot 1056.
 
 ## DIOD versie 1 (network byte order / big endian)
 
@@ -28,8 +28,8 @@ De huidige producent levert exact 33 bytes per datagram.
 |---|---:|---|
 | 0 | 4 | ASCII DIOD |
 | 4 | 1 | Versie 1 |
-| 5 | 1 | Type 1=event, 2=status |
-| 6 | 2 | Payloadlengte, nu 1 |
+| 5 | 1 | Type 1=event, 2=status, 6=tekst |
+| 6 | 2 | Payloadlengte: 1 bij event/status, 1 tot 1024 bij tekst |
 | 8 | 8 | Niet-nul sessie-ID |
 | 16 | 4 | Datagramvolgnummer, start 0, modulo 2^32 |
 | 20 | 8 | Lokale ticks bij selectie voor verzending, 125 miljoen/s |
@@ -55,6 +55,21 @@ bewijs van permanent verlies. Duplicaten worden in een venster van 4096 IDs
 herkend; maximaal 16 vorige sessies worden onthouden. Beide zijn begrensd.
 De modulovergelijking veronderstelt minder dan 2^31 pakketten tussen waarnemingen.
 
+## Tekst (type 6)
+
+Een tekstdatagram heeft dezelfde 32-byte kop, gevolgd door 1 tot 1024 bytes
+payload. Het veld op offset 28 is nul. Het volgnummer op offset 16 is een eigen
+teller voor tekst, start 0, los van de teller van events en status. De ontvanger
+volgt tekst daarom apart en telt gaten per teller.
+
+TCP 5004 maakt van elke regel een datagram, inclusief de afsluitende newline.
+Een regel langer dan 1024 bytes vervalt in zijn geheel, de byte na zijn newline
+begint een nieuw bericht. Een onvolledige regel vervalt bij verbreken. TCP 5005
+knipt een bytestroom in blokken van 940 bytes (vijf MPEG-TS-pakketten) en stuurt
+het restant bij verbreken. Beide poorten gebruiken type 6, de ontvanger kan ze
+niet onderscheiden. Er is één verbinding per poort en er gaat geen antwoord
+terug naar de verzender. Status heeft voorrang op tekst, per heel datagram.
+
 ## Registers vanaf 0x40000000
 
 Alle registers 32-bit, byteadressen. Writes volledig WSTRB=1111.
@@ -73,6 +88,12 @@ Alle registers 32-bit, byteadressen. Writes volledig WSTRB=1111.
 | 28 | SENT | Lokaal volledig uitgezonden frames, geen bewijs van fysieke aflevering |
 | 2C | TX_ERRORS | Overlange algemene transportinput; hoort bij ledproducent 0 te blijven |
 | 30 | PACKETS | Aan UDP-zender aangeleverde datagrammen |
+| 34 | TEXT_DATA / TEXT_SENT | Schrijf vier tekstbytes, eerste byte in bits 31..24; lees aantal verzonden tekstdatagrammen |
+| 38 | TEXT_CTRL | Schrijf lengte 1..1024 om te verzenden, 0 om de buffer te wissen; lees bit0 bezig, bit1 gereed |
+
+TEXT_DATA en TEXT_CTRL zijn alleen schrijfbaar na ENABLE, anders SLVERR. Woorden
+die tijdens het verzenden binnenkomen worden genegeerd. De software wacht daarom
+op bit1 van TEXT_CTRL voor zij schrijft, met een timeout van 10 ms.
 
 Onbekende/ongeldige writes geven AXI SLVERR; een vol/niet-gereed eventpad geeft
 AXI OKAY plus REJECTED+1 en voert de ledwijziging niet uit. Zo veroorzaakt normale

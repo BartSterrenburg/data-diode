@@ -58,6 +58,10 @@ architecture rtl of led_registers is
  signal rejected,sent,errors:unsigned(31 downto 0):=(others=>'0');
  signal stream_data,tx_data:std_logic_vector(7 downto 0);
  signal stream_valid,stream_last,stream_ready,tx_en,tx_done,tx_error:std_logic;
+ signal event_data,text_data:std_logic_vector(7 downto 0);
+ signal event_out,event_end,event_take,text_out,text_end,text_take,text_busy:std_logic;
+ signal text_word,text_commit,text_clear:std_logic:='0';
+ signal text_sent:std_logic_vector(31 downto 0);
 begin
  rst<=not s_axi_aresetn;
  -- Explicit physical output-only tri-state primitive, not an inferred internal tristate.
@@ -66,7 +70,13 @@ begin
   port map(s_axi_aclk,rst,eth_reset_n,eth_mdc,mdio_data,mdio_oe,phy_ready);
  source:entity work.message_source generic map(FIFO_DEPTH,HEARTBEAT_CYCLES)
   port map(s_axi_aclk,rst,enabled,session,event_valid,command(0),event_ready,
-           queue_level,packet_count,stream_data,stream_valid,stream_last,stream_ready);
+           queue_level,packet_count,event_data,event_out,event_end,event_take);
+ text:entity work.text_source
+  port map(s_axi_aclk,rst,enabled,session,wd,text_word,wd(10 downto 0),text_commit,text_clear,
+           text_busy,text_sent,text_data,text_out,text_end,text_take);
+ mux:entity work.tx_mux
+  port map(s_axi_aclk,rst,event_data,event_out,event_end,event_take,text_data,text_out,text_end,text_take,
+           stream_data,stream_valid,stream_last,stream_ready);
  transmitter:entity work.udp_tx port map(s_axi_aclk,rst,stream_data,stream_valid,stream_last,stream_ready,tx_data,tx_en,tx_done,tx_error);
  output_phy:entity work.rgmii_tx port map(s_axi_aclk,rst,tx_data,tx_en,eth_tx_clk,eth_txd,eth_tx_ctl);
  s_axi_awready <= not have_aw and not bv;
@@ -78,7 +88,7 @@ begin
  process(s_axi_aclk)
  begin
  if rising_edge(s_axi_aclk) then
-  event_valid<='0';
+  event_valid<='0';text_word<='0';text_commit<='0';text_clear<='0';
   if s_axi_aresetn='0' then
    have_aw<='0'; have_w<='0'; bv<='0'; rv<='0';
    enabled<='0';session<=(others=>'0');rejected<=(others=>'0');sent<=(others=>'0');errors<=(others=>'0');
@@ -105,6 +115,12 @@ begin
      br<="00";
      if event_ready='1' and phy_ready='1' then command<=wd;busy<='1';
      else rejected<=rejected+1;end if;
+    -- wd keeps its value for the cycle after acceptance, when the text pulses are high.
+    elsif aw="110100" and ws="1111" and enabled='1' then
+     br<="00";text_word<='1';
+    elsif aw="111000" and ws="1111" and enabled='1' and unsigned(wd)<=1024 then
+     br<="00";
+     if unsigned(wd)=0 then text_clear<='1';else text_commit<='1';end if;
     elsif ws="1111" and enabled='0' then
      case aw is
       when "011000" => session(31 downto 0)<=wd;br<="00";
@@ -130,6 +146,8 @@ begin
      when "101000" => rd<=std_logic_vector(sent);
      when "101100" => rd<=std_logic_vector(errors);
      when "110000" => rd<=packet_count;
+     when "110100" => rd<=text_sent;
+     when "111000" => rd(0)<=text_busy;rd(1)<=enabled and phy_ready and not text_busy;
      when others => rr<="10";
     end case;
    end if;

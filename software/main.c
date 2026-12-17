@@ -11,6 +11,9 @@
 #include "lwip/priv/tcp_priv.h"
 #include "fpga.h"
 #include "tcp_server.h"
+#include "file_server.h"
+#include "text_server.h"
+#include "stream_server.h"
 struct netif netif_instance;
 struct netif *echo_netif=&netif_instance;
 extern volatile int TcpFastTmrFlag,TcpSlowTmrFlag;
@@ -46,11 +49,15 @@ int main(void) {
  netif_set_default(echo_netif);
  netif_set_up(echo_netif);
  if(tcp_server_start()!=0){diagnostic_stage=0xe004;while(1);}
+ if(file_server_start()!=0){diagnostic_stage=0xe005;while(1);}
+ if(text_server_start()!=0){diagnostic_stage=0xe006;while(1);}
+ if(stream_server_start()!=0){diagnostic_stage=0xe007;while(1);}
  diagnostic_stage=5;
  while(1) {
   if(TcpFastTmrFlag){tcp_fasttmr();TcpFastTmrFlag=0;}
   if(TcpSlowTmrFlag){tcp_slowtmr();TcpSlowTmrFlag=0;}
   xemacif_input(echo_netif);
+  file_server_poll();
   diagnostic_heartbeat++;
  }
 }
